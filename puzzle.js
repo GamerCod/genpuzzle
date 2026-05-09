@@ -20,6 +20,15 @@ const tileCount = size * size;
 
 let tiles = [];
 
+function getTileSize() {
+
+  if (window.innerWidth <= 600) {
+    return 100;
+  }
+
+  return 120;
+}
+
 // Create tiles
 function createTiles() {
   board.innerHTML = '';
@@ -37,7 +46,10 @@ function createTiles() {
       const row = Math.floor((tileValue - 1) / size);
       const col = (tileValue - 1) % size;
 
-      tile.style.backgroundPosition = `-${col * 120}px -${row * 120}px`;
+      const tileSize = getTileSize();
+
+      tile.style.backgroundPosition =
+        `-${col * tileSize}px -${row * tileSize}px`;
 
       tile.addEventListener('click', () => moveTile(index));
     }
@@ -116,6 +128,9 @@ function shuffleTiles() {
       [tiles[randomMove], tiles[emptyIndex]];
   }
 
+  document.documentElement.style
+    .setProperty('--empty-color', 'rgb(114, 9, 114)');
+
   createTiles();
 }
 
@@ -131,11 +146,14 @@ function checkWin() {
 
   if (won) {
     setTimeout(() => {
-        winMessage.textContent =
-        `🎉 ${playerName} is a Certified GenFren! Solved in ${solveTime} seconds`;
+      winMessage.textContent =
+        `🎉 ${playerName} is a Certified GenFren! \n Solved in ${solveTime} seconds`;
     }, 300);
 
-  
+    document.documentElement.style
+      .setProperty('--empty-color', 'white');
+
+
   }
 }
 
@@ -159,17 +177,16 @@ startBtn.addEventListener('click', () => {
   introText.textContent =
     `Welcome ${playerName}...\n
 
-      This is the final test of being a certified GenFren.\n
-      
+      This is the final test of being a certified GenFren.
       How fast can you put the Genlayer Logo Together?`;
 
   setTimeout(() => {
 
     document.getElementById('start-screen').style.display = 'none';
-    
+
 
     gameContainer.style.display = 'block';
-    
+
 
   }, 3500);
 
