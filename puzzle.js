@@ -185,7 +185,7 @@ startBtn.addEventListener('click', () => {
     document.getElementById('start-screen').style.display = 'none';
 
 
-    gameContainer.style.display = 'block';
+    gameContainer.style.display = 'flex';
 
 
   }, 3500);
